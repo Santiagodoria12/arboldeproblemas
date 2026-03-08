@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Árbol de Problemas y Estrategias – Ética Empresarial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a4a2e;
+    --leaf: #2d7a4f;
+    --lime: #5db96b;
+    --bark: #6b3f1a;
+    --bark-light: #a0622e;
+    --root: #8b5e3c;
+    --soil: #c9935a;
+    --sky: #d6eaf8;
+    --gold: #c9a84c;
+    --red-effect: #c0392b;
+    --blue-strat: #1a5276;
+    --ink: #1c1c1c;
+    --paper: #fafaf7;
+    --cream: #f5f0e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--forest);
+    color: white;
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(93,185,107,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.12) 0%, transparent 50%);
+  }
+  .cover-tag {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    max-width: 700px;
+    position: relative;
+  }
+  .cover h1 span { color: var(--lime); }
+  .cover-sub {
+    margin-top: 20px;
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+    max-width: 500px;
+  }
+  .cover-meta {
+    margin-top: 48px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20px;
+    display: flex; gap: 40px; flex-wrap: wrap;
+  }
+  .cover-meta strong { color: white; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid #e5e0d8;
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--bark);
+    margin-bottom: 12px;
+    margin-top: 32px;
+  }
+
+  p { margin-bottom: 16px; color: #3a3530; }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin: 28px 0;
+  }
+  .question-card .q-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .question-card .q-text {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--forest);
+    margin-bottom: 12px;
+  }
+  .question-card .q-answer {
+    display: inline-block;
+    background: var(--red-effect);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .question-card .q-just { font-size: 15px; color: #555; font-style: italic; }
+
+  /* ── TREE WRAPPER ── */
+  .tree-block {
+    background: white;
+    border: 1px solid #e5e0d8;
+    border-radius: 12px;
+    padding: 48px 40px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .tree-block::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  }
+  .tree-block.problema::before { background: linear-gradient(90deg, var(--red-effect), var(--bark)); }
+  .tree-block.estrategia::before { background: linear-gradient(90deg, var(--blue-strat), var(--leaf)); }
+
+  .tree-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .tree-block.problema .tree-title { color: var(--red-effect); }
+  .tree-block.estrategia .tree-title { color: var(--blue-strat); }
+
+  /* ── NEW TREE LAYOUT ── */
+  .tree-diagram {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 8px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+  }
+
+  /* LEFT: the illustrated tree */
+  .tree-illustration {
+    position: relative;
+    width: 260px;
+    min-height: 600px;
+    overflow: hidden;
+  }
+  .tree-illustration svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* RIGHT: content panels */
+  .tree-panels {
+    display: flex;
+    flex-direction: column;
+  }
+  .tree-panel {
+    flex: 1;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .tree-panel + .tree-panel {
+    border-top: 2px solid rgba(255,255,255,0.25);
+  }
+  .panel-label {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-label span.dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+  }
+  .panel-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .panel-card {
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    border-left: 3px solid transparent;
+  }
+
+  /* PROBLEMA colors per panel */
+  .problema .panel-top    { background: #fff5f4; }
+  .problema .panel-mid    { background: #fdf6ee; }
+  .problema .panel-bot    { background: #f7f0e6; }
+
+  .problema .panel-top .panel-label    { color: #9b1d15; }
+  .problema .panel-top .dot            { background: #c0392b; }
+  .problema .panel-top .panel-card     { background: white; border-color: #e88; color: #5a1a15; box-shadow: 0 2px 8px rgba(192,57,43,0.07); }
+
+  .problema .panel-mid .panel-label    { color: #7a3d0a; }
+  .problema .panel-mid .dot            { background: #a0622e; }
+  .problema .panel-mid .panel-card     { background: white; border-color: #d4915a; color: #5a2e0a; box-shadow: 0 2px 8px rgba(160,98,46,0.07); }
+
+  .problema .panel-bot .panel-label    { color: #5a3010; }
+  .problema .panel-bot .dot            { background: #8b5e3c; }
+  .problema .panel-bot .panel-card     { background: white; border-color: #b8906a; color: #3d1f08; box-shadow: 0 2px 8px rgba(139,94,60,0.07); }
+
+  /* ESTRATEGIA colors per panel */
+  .estrategia .panel-top  { background: #f0f5ff; }
+  .estrategia .panel-mid  { background: #edfaf2; }
+  .estrategia .panel-bot  { background: #fdf8ed; }
+
+  .estrategia .panel-top .panel-label  { color: #0f3460; }
+  .estrategia .panel-top .dot          { background: #1a5276; }
+  .estrategia .panel-top .panel-card   { background: white; border-color: #5b8dd9; color: #0f2a50; box-shadow: 0 2px 8px rgba(26,82,118,0.07); }
+
+  .estrategia .panel-mid .panel-label  { color: #1a4a2e; }
+  .estrategia .panel-mid .dot          { background: #2d7a4f; }
+  .estrategia .panel-mid .panel-card   { background: white; border-color: #5db96b; color: #133520; box-shadow: 0 2px 8px rgba(45,122,79,0.07); }
+
+  .estrategia .panel-bot .panel-label  { color: #6b4020; }
+  .estrategia .panel-bot .dot          { background: #c9a84c; }
+  .estrategia .panel-bot .panel-card   { background: white; border-color: #d4aa6a; color: #4a2c10; box-shadow: 0 2px 8px rgba(201,168,76,0.08); }
+
+  /* SVG TREES ── keep for nothing, we now use inline SVG in tree-illustration */
+  svg.tree-svg { display: none; }
+
+  /* ── RSE BOX ── */
+  .rse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .rse-card {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 18px 20px;
+    border-top: 3px solid var(--leaf);
+  }
+  .rse-card .rse-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--forest);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .rse-card .rse-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+  .rse-card p { font-size: 13px; margin: 0; color: #555; }
+
+  /* ── CONCLUSIONS ── */
+  .conclusion-block {
+    background: var(--forest);
+    color: white;
+    border-radius: 12px;
+    padding: 40px;
+    margin-top: 40px;
+  }
+  .conclusion-block h2 { color: var(--lime); margin-bottom: 20px; }
+  .conclusion-block p { color: rgba(255,255,255,0.85); }
+  .conclusion-block p + p { margin-top: 12px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .tree-diagram { grid-template-columns: 1fr; }
+    .tree-illustration { width: 100%; min-height: 320px; max-height: 380px; }
+    .container { padding: 0 20px; }
+    .cover { padding: 50px 24px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="container">
+    <p class="cover-tag">Universidad de La Sabana · Forum e-Learning</p>
+    <h1>Árbol de <span>Problemas</span> y Estrategias en Ética Empresarial</h1>
+    <p class="cover-sub">Aplicado al contexto de Haley Marketing — Test de Integridad Corporativa</p>
+    <div class="cover-meta">
+      <div><strong>Estudiante</strong><br>Santiago Doria</div>
+      <div><strong>Asignatura</strong><br>Ética Empresarial</div>
+      <div><strong>Metodología</strong><br>Árbol de Problemas / Estrategias</div>
+      <div><strong>Indicador RSE</strong><br>Transparencia, Equidad y Privacidad</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 1: QUÉ ES UN ÁRBOL DE PROBLEMAS -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Marco Conceptual</p>
+    <h2>¿Qué es un Árbol de Problemas?</h2>
+    <p>El Árbol de Problemas es una herramienta de análisis causal que permite visualizar de forma estructurada y coherente la cadena lógica que conecta las raíces profundas de una problemática con sus manifestaciones más visibles. Su estructura imita la anatomía de un árbol: las <strong>raíces</strong> representan las causas subyacentes —muchas veces invisibles o difíciles de reconocer—, el <strong>tronco</strong> encarna los factores que amplifican o modulan el problema, y los <strong>frutos</strong> (la copa del árbol) son los efectos observables y detectables en el entorno organizacional.</p>
+    <p>Esta metodología obliga a los equipos directivos a no quedarse en la superficie de los síntomas —lo que comúnmente llamamos "apagar incendios"— sino a trazar el camino de vuelta hacia las causas estructurales que los alimentan. Al identificar con precisión ese recorrido causal, la organización puede diseñar intervenciones con mayor impacto y sostenibilidad, evitando soluciones que resuelven el efecto pero perpetúan la causa.</p>
+    <p>El Árbol de Estrategias es su espejo positivo: transforma cada causa en una iniciativa, cada factor en una estrategia multiplicadora y cada efecto en un resultado esperado de logro. Juntos, ambos árboles constituyen un mapa de diagnóstico e intervención ética que guía la toma de decisiones organizacionales con coherencia e integridad.</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 2: OBJETIVO CENTRAL -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Propósito del Trabajo</p>
+    <h2>Objetivo Central</h2>
+    <p>El presente trabajo analiza dos brechas de madurez ética identificadas en Haley Marketing a partir de respuestas negativas en el Test de Integridad Corporativa. Es importante precisar que esto no refleja una cultura organizacional éticamente débil — al contrario, Haley Marketing es una empresa que invierte activamente en capacitación, valores y cultura. Lo que los árboles revelan es un modelo de ética predominantemente <strong>individual</strong>: cada colaborador asume sus responsabilidades éticas de forma autónoma, pero faltan los espacios y mecanismos que conviertan esa ética individual en una práctica colectiva, compartida y sostenible.</p>
+    <p>A través de dos pares de árboles —uno de problemas y uno de estrategias por cada brecha—, se busca comprender la cadena causal de cada situación y proponer iniciativas que evolucionen la cultura ética de Haley hacia un modelo más colaborativo e institucionalizado. El análisis se enmarca en los indicadores de RSE aplicados a negocios digitales, con especial atención a la <strong>equidad con grupos de interés</strong> y la <strong>transparencia decisoria</strong>.</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 3: PREGUNTAS -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Test de Integridad Corporativa</p>
+    <h2>Preguntas Seleccionadas y sus Respuestas</h2>
+    <p>Las siguientes dos preguntas del Test de Integridad Corporativa arrojaron respuesta negativa en el contexto de Haley Marketing. Estas respuestas no señalan una falta de valores en la organización, sino brechas en la <strong>dimensión colectiva e institucional</strong> de su cultura ética — áreas donde una práctica ya existente puede madurar hacia formas más compartidas y sostenibles.</p>
+
+    <div class="question-card">
+      <p class="q-label">Pregunta 1</p>
+      <p class="q-text">"¿Se brindan oportunidades formales para que nuestra gente revise los problemas éticos con sus compañeros, como en los programas de orientación y capacitación, o reuniones facilitadas?"</p>
+      <span class="q-answer">RESPUESTA: NO</span>
+      <p class="q-just">Justificación: Haley Marketing sí invierte en formación ética — hay capacitaciones y una preocupación genuina por los valores organizacionales. Sin embargo, ese proceso ocurre de manera vertical y cada empleado lo procesa de forma individual. No existen espacios estructurados donde los equipos discutan dilemas éticos entre sí, contrasten perspectivas o construyan criterios compartidos. La ética se practica, pero en silo: cada persona es responsable de la suya, sin un espacio colectivo donde esa responsabilidad se construya en comunidad.</p>
+    </div>
+
+    <div class="question-card">
+      <p class="q-label">Pregunta 2</p>
+      <p class="q-text">"¿Nuestra gente recurre a una tercera parte confidencial (como una oficina del Defensor del Pueblo) si perciben alguna falta por parte de sus pares o superiores?"</p>
+      <span class="q-answer">RESPUESTA: NO</span>
+      <p class="q-just">Justificación: Haley Marketing, siendo una empresa de origen estadounidense, opera en un entorno laboral con una cultura de alta movilidad: cuando un colaborador percibe una situación injusta o contraria a sus valores, la respuesta cultural más común no es elevar una queja interna, sino buscar otro trabajo. Esto no refleja indiferencia ética — al contrario, refleja personas con criterio propio — pero sí evidencia la ausencia de canales institucionales que canalicen esas percepciones hacia mejoras internas, dejando sin aprovechar información valiosa para el fortalecimiento organizacional.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- ÁRBOL DE PROBLEMAS 1 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Pregunta 1 — Diagnóstico</p>
+    <h2>Árbol de Problemas 1</h2>
+    <p>La brecha identificada no es una falta de ética, sino una <strong>ética que se vive en silo</strong>: Haley forma a sus colaboradores individualmente, pero no ha construido los espacios donde esa ética personal se convierta en práctica colectiva. A continuación se despliega la cadena causal de esta brecha: desde sus efectos más visibles hasta las causas estructurales que la explican.</p>
+
+    <div class="tree-block problema">
+      <p class="tree-title">🌳 La ética se practica individualmente, no como construcción colectiva</p>
+      <div class="tree-diagram">
+        <div class="tree-illustration">
+          <svg viewBox="0 0 260 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgP1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff0ee"/>
+                <stop offset="52%" stop-color="#fdf5f0"/>
+                <stop offset="52%" stop-color="#dfc9a8"/>
+                <stop offset="100%" stop-color="#c4975e"/>
+              </linearGradient>
+              <linearGradient id="trunkP1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4a2008"/>
+                <stop offset="30%" stop-color="#7a3810"/>
+                <stop offset="70%" stop-color="#9a5228"/>
+                <stop offset="100%" stop-color="#5a3010"/>
+              </linearGradient>
+              <radialGradient id="canopyP1a" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#e04535"/>
+                <stop offset="100%" stop-color="#7a1208"/>
+              </radialGradient>
+              <radialGradient id="canopyP1b" cx="45%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#d83020"/>
+                <stop offset="100%" stop-color="#8e1a10"/>
+              </radialGradient>
+              <filter id="dropShadow"><feDropShadow dx="3" dy="5" stdDeviation="8" flood-opacity="0.2"/></filter>
+            </defs>
+            <rect width="260" height="600" fill="url(#bgP1)"/>
+            <!-- soil texture -->
+            <ellipse cx="130" cy="314" rx="95" ry="12" fill="#b07840" opacity="0.35"/>
+            <ellipse cx="130" cy="318" rx="80" ry="8" fill="#c49060" opacity="0.25"/>
+            <!-- ROOTS -->
+            <path d="M118 312 Q108 338 95 360 Q84 378 70 400 Q60 418 48 440" stroke="#6b3810" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M95 360 Q82 372 68 382 Q56 390 42 402" stroke="#8b5830" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M142 312 Q152 338 165 360 Q176 378 190 400 Q200 418 212 440" stroke="#6b3810" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M165 360 Q178 372 192 382 Q204 390 218 402" stroke="#8b5830" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M112 322 Q94 345 76 372 Q62 392 46 418" stroke="#7a4820" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M76 372 Q60 384 44 396 Q32 406 22 422" stroke="#9a6840" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M148 322 Q166 345 184 372 Q198 392 214 418" stroke="#7a4820" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M184 372 Q200 384 216 396 Q228 406 238 422" stroke="#9a6840" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M130 318 Q130 348 130 380 Q130 405 128 432" stroke="#7a4820" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M128 430 Q120 445 112 460" stroke="#9a6840" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M128 430 Q136 445 144 460" stroke="#9a6840" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- TRUNK -->
+            <path d="M108 314 Q104 280 102 245 Q100 210 104 180 Q108 155 118 138" stroke="url(#trunkP1)" stroke-width="34" stroke-linecap="round" fill="none"/>
+            <path d="M152 314 Q156 280 158 245 Q160 210 156 180 Q152 155 142 138" stroke="url(#trunkP1)" stroke-width="30" stroke-linecap="round" fill="none"/>
+            <path d="M120 312 Q118 268 120 222 Q122 185 130 148" stroke="#6a2e08" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <!-- bark texture -->
+            <path d="M116 295 Q118 268 120 240" stroke="#3a1808" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <path d="M130 298 Q132 270 134 242" stroke="#3a1808" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/>
+            <path d="M144 292 Q143 265 142 238" stroke="#3a1808" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <path d="M122 268 Q128 258 140 262" stroke="#3a1808" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.25"/>
+            <path d="M118 240 Q124 232 136 236" stroke="#3a1808" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.25"/>
+            <!-- BRANCHES -->
+            <path d="M114 195 Q90 185 64 165 Q46 150 30 128" stroke="#6a2e08" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M64 165 Q50 152 36 135 Q28 122 22 106" stroke="#7a3810" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M22 106 Q18 95 20 82" stroke="#8a4820" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M120 172 Q106 156 94 134 Q84 115 80 92" stroke="#7a3810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M80 92 Q76 78 80 64" stroke="#8a4820" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M146 195 Q170 185 196 165 Q214 150 230 128" stroke="#6a2e08" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M196 165 Q210 152 224 135 Q232 122 238 106" stroke="#7a3810" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M238 106 Q242 95 240 82" stroke="#8a4820" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M140 172 Q154 156 166 134 Q176 115 180 92" stroke="#7a3810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M180 92 Q184 78 180 64" stroke="#8a4820" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M130 158 Q130 138 130 108 Q130 90 128 72" stroke="#7a3810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <!-- small twigs -->
+            <path d="M64 165 Q52 172 38 174" stroke="#a05830" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M196 165 Q208 172 222 174" stroke="#a05830" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M30 128 Q22 118 18 105" stroke="#a05830" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M230 128 Q238 118 242 105" stroke="#a05830" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- CANOPY -->
+            <g filter="url(#dropShadow)">
+              <ellipse cx="130" cy="108" rx="96" ry="78" fill="#8b1a10" opacity="0.45"/>
+              <path d="M34 145 Q12 118 20 86 Q30 52 58 38 Q84 24 110 36 Q128 46 132 68 Q120 96 98 118 Q76 138 56 148 Z" fill="url(#canopyP1b)" opacity="0.88"/>
+              <path d="M226 145 Q248 118 240 86 Q230 52 202 38 Q176 24 150 36 Q132 46 128 68 Q140 96 162 118 Q184 138 204 148 Z" fill="url(#canopyP1b)" opacity="0.88"/>
+              <path d="M78 112 Q64 84 76 56 Q90 26 118 16 Q144 8 166 18 Q188 30 192 58 Q196 86 178 110 Q158 132 136 136 Q108 138 88 126 Z" fill="url(#canopyP1a)" opacity="0.96"/>
+              <path d="M50 158 Q36 136 44 110 Q54 84 76 76 Q98 68 122 78 Q140 86 146 104 Q152 122 142 144 Q128 162 106 168 Q80 174 62 164 Z" fill="#cb3525" opacity="0.9"/>
+              <path d="M210 158 Q224 136 216 110 Q206 84 184 76 Q162 68 138 78 Q120 86 114 104 Q108 122 118 144 Q132 162 154 168 Q180 174 198 164 Z" fill="#cb3525" opacity="0.9"/>
+              <!-- Highlight -->
+              <path d="M100 60 Q115 44 135 42 Q150 42 158 52 Q145 48 130 50 Q115 52 102 62 Z" fill="white" opacity="0.12"/>
+            </g>
+            <!-- Fruits -->
+            <circle cx="68" cy="88" r="10" fill="#ff5544"/>
+            <circle cx="68" cy="88" r="5" fill="#ff8875" opacity="0.6"/>
+            <circle cx="130" cy="44" r="10" fill="#ff5544"/>
+            <circle cx="130" cy="44" r="5" fill="#ff8875" opacity="0.6"/>
+            <circle cx="192" cy="85" r="10" fill="#ff5544"/>
+            <circle cx="192" cy="85" r="5" fill="#ff8875" opacity="0.6"/>
+            <circle cx="96" cy="68" r="8" fill="#e03020"/>
+            <circle cx="164" cy="65" r="8" fill="#e03020"/>
+            <circle cx="44" cy="120" r="7" fill="#d02010" opacity="0.8"/>
+            <circle cx="216" cy="118" r="7" fill="#d02010" opacity="0.8"/>
+            <!-- Zone badges -->
+            <rect x="0" y="10" width="126" height="28" rx="0" fill="#c0392b" opacity="0.93"/>
+            <text x="13" y="29" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="2">EFECTOS</text>
+            <rect x="0" y="182" width="140" height="28" rx="0" fill="#9a5228" opacity="0.93"/>
+            <text x="13" y="201" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="2">FACTORES</text>
+            <rect x="0" y="328" width="120" height="28" rx="0" fill="#6b3810" opacity="0.93"/>
+            <text x="13" y="347" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="2">CAUSAS</text>
+            <!-- dividers -->
+            <line x1="0" y1="324" x2="260" y2="324" stroke="#c9935a" stroke-width="1.5" stroke-dasharray="7,5" opacity="0.5"/>
+            <line x1="0" y1="178" x2="260" y2="178" stroke="#c9935a" stroke-width="1.5" stroke-dasharray="7,5" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="tree-panels problema">
+          <div class="tree-panel panel-top">
+            <p class="panel-label"><span class="dot"></span>Efectos — Copa del árbol</p>
+            <div class="panel-cards">
+              <div class="panel-card">La cultura ética, aunque presente en cada individuo, no se traduce en valores compartidos ni criterios colectivos visibles en los equipos.</div>
+              <div class="panel-card">Oportunidades perdidas de aprendizaje: los dilemas éticos que cada persona resuelve sola podrían enriquecer al equipo si fueran discutidos conjuntamente.</div>
+              <div class="panel-card">La cohesión ética del equipo es frágil porque depende de coincidencias individuales, no de una práctica organizacional construida en común.</div>
+            </div>
+          </div>
+          <div class="tree-panel panel-mid">
+            <p class="panel-label"><span class="dot"></span>Factores — Tronco y ramas</p>
+            <div class="panel-cards">
+              <div class="panel-card">Modelo de capacitación ética sólido pero unidireccional: forma bien a las personas, pero no genera espacios de contraste ni diálogo entre pares.</div>
+              <div class="panel-card">Cultura organizacional que valora la autonomía individual por encima de la construcción colectiva de criterios éticos compartidos.</div>
+              <div class="panel-card">Los líderes promueven la ética personal con el ejemplo, pero no facilitan instancias donde los equipos deliberen juntos sobre sus dilemas.</div>
+            </div>
+          </div>
+          <div class="tree-panel panel-bot">
+            <p class="panel-label"><span class="dot"></span>Causas — Raíces</p>
+            <div class="panel-cards">
+              <div class="panel-card">La ética se concibe como una responsabilidad individual de cada empleado, no como una práctica que se construye, refuerza y evoluciona en comunidad.</div>
+              <div class="panel-card">No existen políticas de RSE que establezcan la reflexión ética colectiva como parte formal de los procesos de desarrollo organizacional.</div>
+              <div class="panel-card">La organización no ha reconocido aún el valor estratégico de pasar de una ética individual a una ética compartida como ventaja competitiva sostenible.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ÁRBOL DE ESTRATEGIAS 1 -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Pregunta 1 — Soluciones</p>
+    <h2>Árbol de Estrategias 1</h2>
+    <p>Partiendo de una base ética ya sólida en Haley, las estrategias propuestas no buscan "corregir" sino <strong>evolucionar</strong>: aprovechar el capital ético individual ya existente para construir sobre él una capa colectiva, donde los valores se compartan, contrasten y fortalezcan en comunidad.</p>
+
+    <div class="tree-block estrategia">
+      <p class="tree-title">🌱 Estrategia: De la ética individual a la ética como práctica de equipo</p>
+      <div class="tree-diagram">
+        <div class="tree-illustration">
+          <svg viewBox="0 0 260 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgE1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eef8f2"/>
+                <stop offset="52%" stop-color="#f2fbf5"/>
+                <stop offset="52%" stop-color="#d8c8a0"/>
+                <stop offset="100%" stop-color="#b89050"/>
+              </linearGradient>
+              <linearGradient id="trunkE1" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3a2008"/>
+                <stop offset="35%" stop-color="#6a3810"/>
+                <stop offset="65%" stop-color="#8a5228"/>
+                <stop offset="100%" stop-color="#4a2808"/>
+              </linearGradient>
+              <radialGradient id="canopyE1a" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#3aaa60"/>
+                <stop offset="100%" stop-color="#0d5228"/>
+              </radialGradient>
+              <radialGradient id="canopyE1b" cx="45%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#48b868"/>
+                <stop offset="100%" stop-color="#155a30"/>
+              </radialGradient>
+              <filter id="dS2"><feDropShadow dx="3" dy="5" stdDeviation="8" flood-opacity="0.18"/></filter>
+            </defs>
+            <rect width="260" height="600" fill="url(#bgE1)"/>
+            <ellipse cx="130" cy="314" rx="95" ry="12" fill="#a08030" opacity="0.3"/>
+            <!-- ROOTS golden -->
+            <path d="M118 312 Q108 338 95 360 Q84 378 70 400 Q60 418 48 440" stroke="#c9a84c" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M95 360 Q82 372 68 382 Q56 390 42 402" stroke="#d4b860" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M142 312 Q152 338 165 360 Q176 378 190 400 Q200 418 212 440" stroke="#c9a84c" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M165 360 Q178 372 192 382 Q204 390 218 402" stroke="#d4b860" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M112 322 Q94 345 76 372 Q62 392 46 418" stroke="#b89040" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M76 372 Q60 384 44 396 Q32 406 22 422" stroke="#c8a050" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M148 322 Q166 345 184 372 Q198 392 214 418" stroke="#b89040" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M130 318 Q130 348 130 380 Q130 405 128 432" stroke="#b89040" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M128 430 Q120 445 112 460" stroke="#c8a050" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M128 430 Q136 445 144 460" stroke="#c8a050" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- TRUNK -->
+            <path d="M108 314 Q104 280 102 245 Q100 210 104 180 Q108 155 118 138" stroke="url(#trunkE1)" stroke-width="34" stroke-linecap="round" fill="none"/>
+            <path d="M152 314 Q156 280 158 245 Q160 210 156 180 Q152 155 142 138" stroke="url(#trunkE1)" stroke-width="30" stroke-linecap="round" fill="none"/>
+            <path d="M120 312 Q118 268 120 222 Q122 185 130 148" stroke="#3a1808" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <path d="M116 295 Q118 268 120 240" stroke="#1a0804" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <path d="M130 298 Q132 270 134 242" stroke="#1a0804" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/>
+            <path d="M144 292 Q143 265 142 238" stroke="#1a0804" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <!-- BRANCHES -->
+            <path d="M114 195 Q90 185 64 165 Q46 150 30 128" stroke="#3a1808" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M64 165 Q50 152 36 135 Q28 122 22 106" stroke="#5a2810" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M120 172 Q106 156 94 134 Q84 115 80 92" stroke="#5a2810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M146 195 Q170 185 196 165 Q214 150 230 128" stroke="#3a1808" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M196 165 Q210 152 224 135 Q232 122 238 106" stroke="#5a2810" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M140 172 Q154 156 166 134 Q176 115 180 92" stroke="#5a2810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M130 158 Q130 138 130 108 Q130 90 128 72" stroke="#5a2810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M64 165 Q52 172 38 174" stroke="#7a4820" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M196 165 Q208 172 222 174" stroke="#7a4820" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- CANOPY green -->
+            <g filter="url(#dS2)">
+              <ellipse cx="130" cy="108" rx="96" ry="78" fill="#0a4018" opacity="0.4"/>
+              <path d="M34 145 Q12 118 20 86 Q30 52 58 38 Q84 24 110 36 Q128 46 132 68 Q120 96 98 118 Q76 138 56 148 Z" fill="url(#canopyE1b)" opacity="0.88"/>
+              <path d="M226 145 Q248 118 240 86 Q230 52 202 38 Q176 24 150 36 Q132 46 128 68 Q140 96 162 118 Q184 138 204 148 Z" fill="url(#canopyE1b)" opacity="0.88"/>
+              <path d="M78 112 Q64 84 76 56 Q90 26 118 16 Q144 8 166 18 Q188 30 192 58 Q196 86 178 110 Q158 132 136 136 Q108 138 88 126 Z" fill="url(#canopyE1a)" opacity="0.96"/>
+              <path d="M50 158 Q36 136 44 110 Q54 84 76 76 Q98 68 122 78 Q140 86 146 104 Q152 122 142 144 Q128 162 106 168 Q80 174 62 164 Z" fill="#2a9448" opacity="0.9"/>
+              <path d="M210 158 Q224 136 216 110 Q206 84 184 76 Q162 68 138 78 Q120 86 114 104 Q108 122 118 144 Q132 162 154 168 Q180 174 198 164 Z" fill="#2a9448" opacity="0.9"/>
+              <path d="M100 60 Q115 44 135 42 Q150 42 158 52 Q145 48 130 50 Q115 52 102 62 Z" fill="white" opacity="0.1"/>
+            </g>
+            <!-- Fruits (green) -->
+            <circle cx="68" cy="88" r="10" fill="#4cd870"/>
+            <circle cx="68" cy="88" r="5" fill="#8ff0a8" opacity="0.6"/>
+            <circle cx="130" cy="44" r="10" fill="#4cd870"/>
+            <circle cx="130" cy="44" r="5" fill="#8ff0a8" opacity="0.6"/>
+            <circle cx="192" cy="85" r="10" fill="#4cd870"/>
+            <circle cx="192" cy="85" r="5" fill="#8ff0a8" opacity="0.6"/>
+            <circle cx="96" cy="68" r="8" fill="#28b050"/>
+            <circle cx="164" cy="65" r="8" fill="#28b050"/>
+            <circle cx="44" cy="120" r="7" fill="#20a040" opacity="0.85"/>
+            <circle cx="216" cy="118" r="7" fill="#20a040" opacity="0.85"/>
+            <!-- Zone badges -->
+            <rect x="0" y="10" width="116" height="28" rx="0" fill="#1a5276" opacity="0.93"/>
+            <text x="13" y="29" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="1.5">LOGRO</text>
+            <rect x="0" y="182" width="182" height="28" rx="0" fill="#2d7a4f" opacity="0.93"/>
+            <text x="13" y="201" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="1.2">MULTIPLICADORAS</text>
+            <rect x="0" y="328" width="140" height="28" rx="0" fill="#b89040" opacity="0.93"/>
+            <text x="13" y="347" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="1.5">INICIATIVAS</text>
+            <line x1="0" y1="324" x2="260" y2="324" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="7,5" opacity="0.5"/>
+            <line x1="0" y1="178" x2="260" y2="178" stroke="#5db96b" stroke-width="1.5" stroke-dasharray="7,5" opacity="0.45"/>
+          </svg>
+        </div>
+        <div class="tree-panels estrategia">
+          <div class="tree-panel panel-top">
+            <p class="panel-label"><span class="dot"></span>Estrategias de Logro — Copa</p>
+            <div class="panel-cards">
+              <div class="panel-card">Una cultura ética que trasciende lo individual: los valores no solo los vive cada persona, sino que se construyen, debaten y refuerzan colectivamente en los equipos.</div>
+              <div class="panel-card">Mayor riqueza en la toma de decisiones éticas, al nutrirse de perspectivas diversas en lugar de depender exclusivamente del criterio individual de cada colaborador.</div>
+              <div class="panel-card">Equipos más cohesionados y resilientes, con un lenguaje ético común que surge del diálogo genuino y no solo de la formación unidireccional.</div>
+            </div>
+          </div>
+          <div class="tree-panel panel-mid">
+            <p class="panel-label"><span class="dot"></span>Estrategias Multiplicadoras — Tronco</p>
+            <div class="panel-cards">
+              <div class="panel-card">Enriquecer las capacitaciones éticas ya existentes con metodologías participativas: análisis de casos reales en equipo, foros facilitados y espacios de contraste entre pares.</div>
+              <div class="panel-card">Desarrollar en los líderes la habilidad de facilitar conversaciones éticas grupales — no solo predicar con el ejemplo, sino crear espacio para que el equipo delibere junto.</div>
+              <div class="panel-card">Institucionalizar reuniones periódicas de reflexión ética horizontal, donde todos los niveles participen con igual voz en la construcción de criterios compartidos.</div>
+            </div>
+          </div>
+          <div class="tree-panel panel-bot">
+            <p class="panel-label"><span class="dot"></span>Estrategias Iniciativas — Raíces</p>
+            <div class="panel-cards">
+              <div class="panel-card">Ampliar el concepto de ética organizacional en Haley: de "cada persona es responsable de la suya" hacia "la ética es también una práctica que construimos juntos".</div>
+              <div class="panel-card">Incorporar en la política de RSE indicadores de reflexión ética colectiva — no solo de capacitación individual — como parte del modelo de desarrollo organizacional.</div>
+              <div class="panel-card">Posicionar la ética compartida como diferenciador estratégico: las empresas que la practican colectivamente toman mejores decisiones y retienen mejor a su talento.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- ÁRBOL DE PROBLEMAS 2 -->
+<!-- ══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Pregunta 2 — Diagnóstico</p>
+    <h2>Árbol de Problemas 2</h2>
+    <p>La segunda brecha no apunta a una falta de valores, sino a una <strong>cultura de resolución individual</strong>: en Haley, cuando alguien percibe una situación injusta, tiende a resolverla por su propia cuenta —generalmente saliendo de la empresa— en lugar de usar canales institucionales. Esto refleja personas con criterio ético propio, pero una organización que aún no ha creado las condiciones para que ese criterio se traduzca en mejora interna.</p>
+
+    <div class="tree-block problema">
+      <p class="tree-title">🌳 Ausencia de canales institucionales para canalizar percepciones éticas</p>
+      <div class="tree-diagram">
+        <div class="tree-illustration">
+          <svg viewBox="0 0 260 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgP2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff0ee"/><stop offset="52%" stop-color="#fdf5f0"/>
+                <stop offset="52%" stop-color="#dfc9a8"/><stop offset="100%" stop-color="#c4975e"/>
+              </linearGradient>
+              <linearGradient id="trunkP2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4a2008"/><stop offset="30%" stop-color="#7a3810"/>
+                <stop offset="70%" stop-color="#9a5228"/><stop offset="100%" stop-color="#5a3010"/>
+              </linearGradient>
+              <radialGradient id="cP2a" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#d84030"/><stop offset="100%" stop-color="#781008"/>
+              </radialGradient>
+              <radialGradient id="cP2b" cx="45%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#c83020"/><stop offset="100%" stop-color="#881810"/>
+              </radialGradient>
+              <filter id="dS3"><feDropShadow dx="3" dy="5" stdDeviation="8" flood-opacity="0.2"/></filter>
+            </defs>
+            <rect width="260" height="600" fill="url(#bgP2)"/>
+            <ellipse cx="130" cy="314" rx="95" ry="12" fill="#b07840" opacity="0.35"/>
+            <path d="M118 312 Q108 338 95 360 Q84 378 70 400 Q60 418 48 440" stroke="#6b3810" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M95 360 Q82 372 68 382 Q56 390 42 402" stroke="#8b5830" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M142 312 Q152 338 165 360 Q176 378 190 400 Q200 418 212 440" stroke="#6b3810" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M165 360 Q178 372 192 382 Q204 390 218 402" stroke="#8b5830" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M112 322 Q94 345 76 372 Q62 392 46 418" stroke="#7a4820" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M76 372 Q60 384 44 396 Q32 406 22 422" stroke="#9a6840" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M148 322 Q166 345 184 372 Q198 392 214 418" stroke="#7a4820" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M130 318 Q130 350 128 382 Q128 408 126 434" stroke="#7a4820" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M126 432 Q118 447 110 462" stroke="#9a6840" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M126 432 Q134 447 142 462" stroke="#9a6840" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M108 314 Q104 280 102 245 Q100 210 104 180 Q108 155 118 138" stroke="url(#trunkP2)" stroke-width="34" stroke-linecap="round" fill="none"/>
+            <path d="M152 314 Q156 280 158 245 Q160 210 156 180 Q152 155 142 138" stroke="url(#trunkP2)" stroke-width="30" stroke-linecap="round" fill="none"/>
+            <path d="M120 312 Q118 268 120 222 Q122 185 130 148" stroke="#6a2e08" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <path d="M116 295 Q118 268 120 240" stroke="#3a1808" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <path d="M130 298 Q132 270 134 242" stroke="#3a1808" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/>
+            <path d="M144 292 Q143 265 142 238" stroke="#3a1808" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <path d="M114 195 Q90 185 64 165 Q46 150 30 128" stroke="#6a2e08" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M64 165 Q50 152 36 135 Q28 122 22 106" stroke="#7a3810" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M120 172 Q106 156 94 134 Q84 115 80 92" stroke="#7a3810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M146 195 Q170 185 196 165 Q214 150 230 128" stroke="#6a2e08" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M196 165 Q210 152 224 135 Q232 122 238 106" stroke="#7a3810" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M140 172 Q154 156 166 134 Q176 115 180 92" stroke="#7a3810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M130 158 Q130 138 130 108 Q130 90 128 72" stroke="#7a3810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M64 165 Q52 172 38 174" stroke="#a05830" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M196 165 Q208 172 222 174" stroke="#a05830" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <g filter="url(#dS3)">
+              <ellipse cx="130" cy="108" rx="96" ry="78" fill="#8b1a10" opacity="0.4"/>
+              <path d="M34 145 Q12 118 20 86 Q30 52 58 38 Q84 24 110 36 Q128 46 132 68 Q120 96 98 118 Q76 138 56 148 Z" fill="url(#cP2b)" opacity="0.88"/>
+              <path d="M226 145 Q248 118 240 86 Q230 52 202 38 Q176 24 150 36 Q132 46 128 68 Q140 96 162 118 Q184 138 204 148 Z" fill="url(#cP2b)" opacity="0.88"/>
+              <path d="M78 112 Q64 84 76 56 Q90 26 118 16 Q144 8 166 18 Q188 30 192 58 Q196 86 178 110 Q158 132 136 136 Q108 138 88 126 Z" fill="url(#cP2a)" opacity="0.96"/>
+              <path d="M50 158 Q36 136 44 110 Q54 84 76 76 Q98 68 122 78 Q140 86 146 104 Q152 122 142 144 Q128 162 106 168 Q80 174 62 164 Z" fill="#c03020" opacity="0.9"/>
+              <path d="M210 158 Q224 136 216 110 Q206 84 184 76 Q162 68 138 78 Q120 86 114 104 Q108 122 118 144 Q132 162 154 168 Q180 174 198 164 Z" fill="#c03020" opacity="0.9"/>
+              <path d="M100 60 Q115 44 135 42 Q150 42 158 52 Q145 48 130 50 Q115 52 102 62 Z" fill="white" opacity="0.12"/>
+            </g>
+            <circle cx="68" cy="88" r="10" fill="#ff5544"/><circle cx="68" cy="88" r="5" fill="#ff8875" opacity="0.6"/>
+            <circle cx="130" cy="44" r="10" fill="#ff5544"/><circle cx="130" cy="44" r="5" fill="#ff8875" opacity="0.6"/>
+            <circle cx="192" cy="85" r="10" fill="#ff5544"/><circle cx="192" cy="85" r="5" fill="#ff8875" opacity="0.6"/>
+            <circle cx="96" cy="68" r="8" fill="#e03020"/>
+            <circle cx="164" cy="65" r="8" fill="#e03020"/>
+            <circle cx="44" cy="120" r="7" fill="#d02010" opacity="0.8"/>
+            <circle cx="216" cy="118" r="7" fill="#d02010" opacity="0.8"/>
+            <rect x="0" y="10" width="126" height="28" rx="0" fill="#c0392b" opacity="0.93"/>
+            <text x="13" y="29" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="2">EFECTOS</text>
+            <rect x="0" y="182" width="140" height="28" rx="0" fill="#9a5228" opacity="0.93"/>
+            <text x="13" y="201" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="2">FACTORES</text>
+            <rect x="0" y="328" width="120" height="28" rx="0" fill="#6b3810" opacity="0.93"/>
+            <text x="13" y="347" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="2">CAUSAS</text>
+            <line x1="0" y1="324" x2="260" y2="324" stroke="#c9935a" stroke-width="1.5" stroke-dasharray="7,5" opacity="0.5"/>
+            <line x1="0" y1="178" x2="260" y2="178" stroke="#c9935a" stroke-width="1.5" stroke-dasharray="7,5" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="tree-panels problema">
+          <div class="tree-panel panel-top">
+            <p class="panel-label"><span class="dot"></span>Efectos — Copa del árbol</p>
+            <div class="panel-cards">
+              <div class="panel-card">Rotación de talento que se va con criterio ético propio pero sin haberle dado a la organización la oportunidad de mejorar a partir de su experiencia.</div>
+              <div class="panel-card">Situaciones percibidas como injustas se resuelven de forma invisible: la persona se va, el problema queda, y la organización no aprende.</div>
+              <div class="panel-card">Se pierde información valiosa sobre la salud ética interna: lo que no se reporta no puede mejorarse ni gestionarse institucionalmente.</div>
+            </div>
+          </div>
+          <div class="tree-panel panel-mid">
+            <p class="panel-label"><span class="dot"></span>Factores — Tronco y ramas</p>
+            <div class="panel-cards">
+              <div class="panel-card">Cultura laboral anglosajona de alta movilidad: ante una situación difícil, cambiar de empresa es percibido como la solución más natural y accesible.</div>
+              <div class="panel-card">No existe un canal interno que genere suficiente confianza como para ser preferido sobre la opción de simplemente irse.</div>
+              <div class="panel-card">La organización no ha formalizado mecanismos de escucha confidencial que conviertan las percepciones individuales en insumos de mejora colectiva.</div>
+            </div>
+          </div>
+          <div class="tree-panel panel-bot">
+            <p class="panel-label"><span class="dot"></span>Causas — Raíces</p>
+            <div class="panel-cards">
+              <div class="panel-card">No se ha diseñado un canal de reporte ético que garantice anonimato y protección real, que genere la confianza suficiente para ser usado voluntariamente.</div>
+              <div class="panel-card">La política de RSE de Haley no contempla mecanismos formales de retroalimentación ética interna alineados con estándares de gobernanza corporativa.</div>
+              <div class="panel-card">La dirección no ha medido el costo organizacional de perder talento que, con un canal adecuado, habría preferido quedarse y contribuir a la mejora.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ÁRBOL DE ESTRATEGIAS 2 -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Pregunta 2 — Soluciones</p>
+    <h2>Árbol de Estrategias 2</h2>
+    <p>Las estrategias para esta brecha no buscan "disciplinar" la cultura de Haley, sino <strong>crear las condiciones</strong> para que personas que ya tienen valores sólidos tengan una alternativa institucional atractiva antes de optar por irse. Se trata de hacer que quedarse y mejorar las cosas sea tan accesible como buscar otro trabajo.</p>
+
+    <div class="tree-block estrategia">
+      <p class="tree-title">🌱 Estrategia: Crear canales que conviertan el criterio individual en mejora organizacional</p>
+      <div class="tree-diagram">
+        <div class="tree-illustration">
+          <svg viewBox="0 0 260 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgE2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eef8f2"/><stop offset="52%" stop-color="#f2fbf5"/>
+                <stop offset="52%" stop-color="#d8c8a0"/><stop offset="100%" stop-color="#b89050"/>
+              </linearGradient>
+              <linearGradient id="trunkE2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3a2008"/><stop offset="35%" stop-color="#6a3810"/>
+                <stop offset="65%" stop-color="#8a5228"/><stop offset="100%" stop-color="#4a2808"/>
+              </linearGradient>
+              <radialGradient id="cE2a" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#3aaa60"/><stop offset="100%" stop-color="#0d5228"/>
+              </radialGradient>
+              <radialGradient id="cE2b" cx="45%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#48b868"/><stop offset="100%" stop-color="#155a30"/>
+              </radialGradient>
+              <filter id="dS4"><feDropShadow dx="3" dy="5" stdDeviation="8" flood-opacity="0.18"/></filter>
+            </defs>
+            <rect width="260" height="600" fill="url(#bgE2)"/>
+            <ellipse cx="130" cy="314" rx="95" ry="12" fill="#a08030" opacity="0.3"/>
+            <path d="M118 312 Q108 338 95 360 Q84 378 70 400 Q60 418 48 440" stroke="#c9a84c" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M95 360 Q82 372 68 382 Q56 390 42 402" stroke="#d4b860" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M142 312 Q152 338 165 360 Q176 378 190 400 Q200 418 212 440" stroke="#c9a84c" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M165 360 Q178 372 192 382 Q204 390 218 402" stroke="#d4b860" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M112 322 Q94 345 76 372 Q62 392 46 418" stroke="#b89040" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M76 372 Q60 384 44 396 Q32 406 22 422" stroke="#c8a050" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M148 322 Q166 345 184 372 Q198 392 214 418" stroke="#b89040" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M130 318 Q130 348 130 380 Q130 405 128 432" stroke="#b89040" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M128 430 Q120 445 112 460" stroke="#c8a050" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M128 430 Q136 445 144 460" stroke="#c8a050" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M108 314 Q104 280 102 245 Q100 210 104 180 Q108 155 118 138" stroke="url(#trunkE2)" stroke-width="34" stroke-linecap="round" fill="none"/>
+            <path d="M152 314 Q156 280 158 245 Q160 210 156 180 Q152 155 142 138" stroke="url(#trunkE2)" stroke-width="30" stroke-linecap="round" fill="none"/>
+            <path d="M120 312 Q118 268 120 222 Q122 185 130 148" stroke="#3a1808" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <path d="M116 295 Q118 268 120 240" stroke="#1a0804" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <path d="M130 298 Q132 270 134 242" stroke="#1a0804" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/>
+            <path d="M144 292 Q143 265 142 238" stroke="#1a0804" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+            <path d="M114 195 Q90 185 64 165 Q46 150 30 128" stroke="#3a1808" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M64 165 Q50 152 36 135 Q28 122 22 106" stroke="#5a2810" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M120 172 Q106 156 94 134 Q84 115 80 92" stroke="#5a2810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M146 195 Q170 185 196 165 Q214 150 230 128" stroke="#3a1808" stroke-width="15" stroke-linecap="round" fill="none"/>
+            <path d="M196 165 Q210 152 224 135 Q232 122 238 106" stroke="#5a2810" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M140 172 Q154 156 166 134 Q176 115 180 92" stroke="#5a2810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M130 158 Q130 138 130 108 Q130 90 128 72" stroke="#5a2810" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M64 165 Q52 172 38 174" stroke="#7a4820" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M196 165 Q208 172 222 174" stroke="#7a4820" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <g filter="url(#dS4)">
+              <ellipse cx="130" cy="108" rx="96" ry="78" fill="#0a4018" opacity="0.4"/>
+              <path d="M34 145 Q12 118 20 86 Q30 52 58 38 Q84 24 110 36 Q128 46 132 68 Q120 96 98 118 Q76 138 56 148 Z" fill="url(#cE2b)" opacity="0.88"/>
+              <path d="M226 145 Q248 118 240 86 Q230 52 202 38 Q176 24 150 36 Q132 46 128 68 Q140 96 162 118 Q184 138 204 148 Z" fill="url(#cE2b)" opacity="0.88"/>
+              <path d="M78 112 Q64 84 76 56 Q90 26 118 16 Q144 8 166 18 Q188 30 192 58 Q196 86 178 110 Q158 132 136 136 Q108 138 88 126 Z" fill="url(#cE2a)" opacity="0.96"/>
+              <path d="M50 158 Q36 136 44 110 Q54 84 76 76 Q98 68 122 78 Q140 86 146 104 Q152 122 142 144 Q128 162 106 168 Q80 174 62 164 Z" fill="#2a9448" opacity="0.9"/>
+              <path d="M210 158 Q224 136 216 110 Q206 84 184 76 Q162 68 138 78 Q120 86 114 104 Q108 122 118 144 Q132 162 154 168 Q180 174 198 164 Z" fill="#2a9448" opacity="0.9"/>
+              <path d="M100 60 Q115 44 135 42 Q150 42 158 52 Q145 48 130 50 Q115 52 102 62 Z" fill="white" opacity="0.1"/>
+            </g>
+            <circle cx="68" cy="88" r="10" fill="#4cd870"/><circle cx="68" cy="88" r="5" fill="#8ff0a8" opacity="0.6"/>
+            <circle cx="130" cy="44" r="10" fill="#4cd870"/><circle cx="130" cy="44" r="5" fill="#8ff0a8" opacity="0.6"/>
+            <circle cx="192" cy="85" r="10" fill="#4cd870"/><circle cx="192" cy="85" r="5" fill="#8ff0a8" opacity="0.6"/>
+            <circle cx="96" cy="68" r="8" fill="#28b050"/>
+            <circle cx="164" cy="65" r="8" fill="#28b050"/>
+            <circle cx="44" cy="120" r="7" fill="#20a040" opacity="0.85"/>
+            <circle cx="216" cy="118" r="7" fill="#20a040" opacity="0.85"/>
+            <rect x="0" y="10" width="116" height="28" rx="0" fill="#1a5276" opacity="0.93"/>
+            <text x="13" y="29" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="1.5">LOGRO</text>
+            <rect x="0" y="182" width="182" height="28" rx="0" fill="#2d7a4f" opacity="0.93"/>
+            <text x="13" y="201" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="1.2">MULTIPLICADORAS</text>
+            <rect x="0" y="328" width="140" height="28" rx="0" fill="#b89040" opacity="0.93"/>
+            <text x="13" y="347" fill="white" font-size="11.5" font-family="sans-serif" font-weight="800" letter-spacing="1.5">INICIATIVAS</text>
+            <line x1="0" y1="324" x2="260" y2="324" stroke="#c9a84c" stroke-width="1.5" stroke-dasharray="7,5" opacity="0.5"/>
+            <line x1="0" y1="178" x2="260" y2="178" stroke="#5db96b" stroke-width="1.5" stroke-dasharray="7,5" opacity="0.45"/>
+          </svg>
+        </div>
+        <div class="tree-panels estrategia">
+          <div class="tree-panel panel-top">
+            <p class="panel-label"><span class="dot"></span>Estrategias de Logro — Copa</p>
+            <div class="panel-cards">
+              <div class="panel-card">Retener talento que hoy se va en silencio, ofreciendo una alternativa institucional confiable que les permita contribuir al cambio desde adentro.</div>
+              <div class="panel-card">Convertir las percepciones éticas individuales en insumos de mejora organizacional: lo que antes se perdía con cada renuncia, ahora alimenta el aprendizaje institucional.</div>
+              <div class="panel-card">Fortalecer la credibilidad y la reputación de Haley como una empresa que escucha, aprende y mejora a partir de la experiencia real de su gente.</div>
+            </div>
+          </div>
+          <div class="tree-panel panel-mid">
+            <p class="panel-label"><span class="dot"></span>Estrategias Multiplicadoras — Tronco</p>
+            <div class="panel-cards">
+              <div class="panel-card">Comunicar el canal de reporte como una herramienta de mejora continua, no de denuncia — coherente con una cultura que ya valora la responsabilidad individual.</div>
+              <div class="panel-card">Garantizar protocolos claros de confidencialidad y seguimiento que hagan del canal una opción real y confiable, no solo una formalidad burocrática.</div>
+              <div class="panel-card">Crear un espacio de escucha estructurado — comité ético, Defensor del Empleado u otra figura — que cierre el ciclo: percepción → reporte → acción → comunicación del resultado.</div>
+            </div>
+          </div>
+          <div class="tree-panel panel-bot">
+            <p class="panel-label"><span class="dot"></span>Estrategias Iniciativas — Raíces</p>
+            <div class="panel-cards">
+              <div class="panel-card">Diseñar un canal de reporte ético digital, anónimo y accesible, que sea tan fácil de usar que se convierta en la primera opción antes de considerar renunciar.</div>
+              <div class="panel-card">Incorporar en la política de RSE indicadores de uso, gestión y resolución del canal ético como parte del modelo de gobierno y sostenibilidad organizacional.</div>
+              <div class="panel-card">Cuantificar el costo de la rotación silenciosa para la dirección: mostrar que invertir en escucha institucional es más barato — y más ético — que seguir perdiendo talento.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INDICADORES RSE -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Marco de Referencia</p>
+    <h2>Indicadores RSE Aplicados</h2>
+    <p>Las dos brechas analizadas en Haley se conectan directamente con los indicadores de RSE aplicados a negocios digitales. No como señales de incumplimiento, sino como oportunidades concretas de maduración hacia una gestión ética más institucionalizada:</p>
+    <div class="rse-grid">
+      <div class="rse-card">
+        <p class="rse-num">01</p>
+        <p class="rse-name">Transparencia decisoria</p>
+        <p>Sin espacios de reflexión ética colectiva, las decisiones se toman con criterios individuales que no han sido contrastados ni validados en equipo, limitando la riqueza del proceso decisorio.</p>
+      </div>
+      <div class="rse-card">
+        <p class="rse-num">03</p>
+        <p class="rse-name">Equidad con grupos de interés</p>
+        <p>Crear canales de escucha institucionales es una expresión de equidad: garantiza que todas las voces — independientemente del nivel jerárquico — tengan un espacio válido para ser escuchadas.</p>
+      </div>
+      <div class="rse-card">
+        <p class="rse-num">04</p>
+        <p class="rse-name">Privacidad consentida</p>
+        <p>Un canal ético anónimo y seguro respeta la privacidad del colaborador y le devuelve el control sobre cómo y cuándo compartir su percepción, sin exposición ni represalias.</p>
+      </div>
+      <div class="rse-card">
+        <p class="rse-num">06</p>
+        <p class="rse-name">Interpretabilidad comprensible</p>
+        <p>Rendir cuentas sobre cómo se gestionan internamente las percepciones éticas refuerza la gobernanza y fortalece la confianza de todos los grupos de interés en la organización.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONCLUSIONES -->
+<div class="section">
+  <div class="container">
+    <p class="section-label">Cierre del Análisis</p>
+    <h2>Conclusiones</h2>
+
+    <div class="conclusion-block">
+      <h2>Lo que revelan los árboles</h2>
+      <p>El análisis de Haley Marketing a través del Test de Integridad Corporativa no revela una organización con problemas éticos — revela una organización con una cultura ética genuina que aún opera en un modelo de madurez <strong>individualista</strong>. Haley forma bien a su gente, sus colaboradores tienen criterio propio, y existe una preocupación real por los valores. El desafío no es construir ética desde cero: es evolucionar hacia una ética que también se viva colectivamente.</p>
+      <p>El primer árbol muestra que la formación ética de Haley es sólida pero unidireccional. Cada persona aprende, procesa y aplica sus valores de forma individual. Lo que falta no es más formación, sino los espacios donde esa ética individual encuentre a la de los demás — donde se compare, se debata, se refuerce y se construya en comunidad. La ética que no se practica en equipo es frágil, porque depende de que cada individuo coincida por su propia cuenta con los criterios de los demás.</p>
+      <p>El segundo árbol muestra que los colaboradores de Haley tienen criterio ético suficiente para reconocer cuando algo no está bien. El problema es que la respuesta cultural disponible es solo una: irse. No porque sean indiferentes, sino porque no existe una alternativa institucional lo suficientemente confiable y accesible. Cada renuncia silenciosa es una oportunidad de mejora que se pierde para siempre.</p>
+      <p>Las estrategias propuestas no son correcciones — son evoluciones. Haley tiene la base: personas con valores, liderazgo comprometido y cultura de capacitación. El siguiente paso es construir sobre esa base los mecanismos colectivos e institucionales que conviertan una ética individual y bien intencionada en una práctica organizacional madura, compartida y sostenible.</p>
+    </div>
+  </div>
+</div>
+
+<footer style="background:#1a4a2e; color:rgba(255,255,255,0.4); text-align:center; padding:24px; font-size:12px; letter-spacing:1px;">
+  Universidad de La Sabana · Forum e-Learning · Ética Empresarial · 2025
+</footer>
+
+</body>
+</html>
